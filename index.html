@@ -1,39 +1,35 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>ثبت اطلاعات کارشناس</title>
-    <script>
-      function sendData() {
-        navigator.geolocation.getCurrentPosition(function(position) {
-          const lat = position.coords.latitude;
-          const lon = position.coords.longitude;
+<head>
+  <title>ثبت اطلاعات کارشناس</title>
+</head>
+<body>
+  <h2>فرم ثبت اطلاعات</h2>
+  <input type="text" id="name" placeholder="نام کارشناس"><br><br>
+  <input type="text" id="code" placeholder="کد کارشناسی"><br><br>
+  <input type="text" id="spot" placeholder="کد اسپات"><br><br>
+  <button onclick="sendData()">ارسال اطلاعات</button>
 
-          const name = document.getElementById("name").value;
-          const code = document.getElementById("code").value;
-          const spot = document.getElementById("spot").value;
+  <script>
+    function sendData() {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const data = {
+          name: document.getElementById("name").value,
+          code: document.getElementById("code").value,
+          spot: document.getElementById("spot").value,
+          lat: position.coords.latitude,
+          lon: position.coords.longitude
+        };
 
-          const formUrl = "https://docs.google.com/forms/d/e/FORM_ID/formResponse"; // جایگزین کن با لینک فرم خودت
-          const data = new FormData();
-          data.append("entry.123456", name);   // جایگزین کن با ID فیلدها
-          data.append("entry.234567", code);
-          data.append("entry.345678", spot);
-          data.append("entry.456789", lat);
-          data.append("entry.567890", lon);
-
-          fetch(formUrl, {
-            method: "POST",
-            mode: "no-cors",
-            body: data
-          }).then(() => alert("اطلاعات ثبت شد"));
-        });
-      }
-    </script>
-  </head>
-  <body>
-    <h2>ورود اطلاعات</h2>
-    <input type="text" id="name" placeholder="نام کارشناس"><br>
-    <input type="text" id="code" placeholder="کد کارشناسی"><br>
-    <input type="text" id="spot" placeholder="کد اسپات"><br>
-    <button onclick="sendData()">ثبت اطلاعات</button>
-  </body>
+        fetch("https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec", {
+          method: "POST",
+          body: JSON.stringify(data),
+          headers: {
+            "Content-Type": "application/json"
+          }
+        }).then(() => alert("اطلاعات با موفقیت ثبت شد"));
+      });
+    }
+  </script>
+</body>
 </html>
